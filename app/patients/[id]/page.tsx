@@ -10,6 +10,7 @@ import { CycleProgressCard } from "@/components/patient/CycleProgressCard";
 import { MedicationsCard } from "@/components/patient/MedicationsCard";
 import { ReportsCard } from "@/components/patient/ReportsCard";
 import { DiseaseCard } from "@/components/patient/DiseaseCard";
+import { PatientNotesCard } from "@/components/patient/PatientNotesCard";
 import { PatientCommsPanel } from "@/components/patient/PatientCommsPanel";
 import { ApiError, getConversationThread, getPatientDetail, sendMessage, sendVoiceNote } from "@/lib/api";
 import { markPatientVisited } from "@/lib/visitTracker";
@@ -149,6 +150,7 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
             {patient.hasDiseaseMentioned && patient.detectedCondition && (
               <DiseaseCard condition={patient.detectedCondition} evidence={patient.conditionEvidence} />
             )}
+            <PatientNotesCard patientId={patient.id} notes={patient.notes} />
           </div>
           <PatientCommsPanel
             patientName={patient.name ?? "Unknown Contact"}

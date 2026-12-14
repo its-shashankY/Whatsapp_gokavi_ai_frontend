@@ -235,6 +235,8 @@ function mapPatientSummary(raw: RawPatientSummary): Patient {
     hasDiseaseMentioned: raw.detected_condition !== null,
     detectedCondition: raw.detected_condition,
     followUpStatus: raw.follow_up_status,
+    notes: null,
+    willingToCome: null,
     hasReplied: raw.has_replied,
     lastMessageDirection: raw.last_message_direction,
     isBlocked: raw.is_blocked,
@@ -334,6 +336,8 @@ interface RawPatientDetail {
   detected_condition: string | null;
   condition_evidence: string | null;
   follow_up_status: FollowUpStatus;
+  notes: string | null;
+  willing_to_come: boolean | null;
   has_replied: boolean;
   last_message_direction: "IN" | "OUT" | null;
   is_blocked: boolean;
@@ -374,6 +378,8 @@ function mapPatientDetail(raw: RawPatientDetail): Patient {
     detectedCondition: raw.detected_condition,
     conditionEvidence: raw.condition_evidence,
     followUpStatus: raw.follow_up_status,
+    notes: raw.notes,
+    willingToCome: raw.willing_to_come,
     hasReplied: raw.has_replied,
     lastMessageDirection: raw.last_message_direction,
     isBlocked: raw.is_blocked,
@@ -401,6 +407,22 @@ export async function updateFollowUpStatus(patientId: string, status: FollowUpSt
     body: JSON.stringify({ status }),
   });
   return raw.follow_up_status;
+}
+
+export async function updatePatientNotes(patientId: string, notes: string): Promise<string> {
+  const raw = await request<{ notes: string }>(`/admin/patients/${patientId}/notes`, {
+    method: "POST",
+    body: JSON.stringify({ notes }),
+  });
+  return raw.notes;
+}
+
+export async function updateWillingToCome(patientId: string, willingToCome: boolean): Promise<boolean> {
+  const raw = await request<{ willing_to_come: boolean }>(`/admin/patients/${patientId}/willing-to-come`, {
+    method: "POST",
+    body: JSON.stringify({ willing_to_come: willingToCome }),
+  });
+  return raw.willing_to_come;
 }
 
 export async function setPatientBlocked(patientId: string, active: boolean, reason?: string): Promise<boolean> {

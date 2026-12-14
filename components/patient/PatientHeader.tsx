@@ -2,6 +2,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { StatusTag } from "@/components/ui/StatusTag";
 import { Icon } from "@/components/ui/Icon";
 import { FollowUpStatusControl } from "@/components/patient/FollowUpStatusControl";
+import { WillingToComeControl } from "@/components/patient/WillingToComeControl";
 import { BlockPatientControl } from "@/components/patient/BlockPatientControl";
 import type { Patient } from "@/types";
 
@@ -31,6 +32,7 @@ export function PatientHeader({
           </span>
           <StatusTag status={patient.status} />
           <FollowUpStatusControl patientId={patient.id} status={patient.followUpStatus} />
+          <WillingToComeControl patientId={patient.id} willingToCome={patient.willingToCome} />
           <BlockPatientControl
             patientId={patient.id}
             isBlocked={patient.isBlocked ?? false}

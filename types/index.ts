@@ -101,6 +101,14 @@ export interface Patient {
   /** Staff's own manual "have I dealt with this one" tracking — independent
    * of status/rawStatus, which reflect the patient's own lead/clinical state. */
   followUpStatus: FollowUpStatus;
+  /** Staff's free-text note on this patient — a single overwritable note,
+   * not a history. Null until a staff member writes one. Only populated
+   * from the Patient Detail fetch, not the list. */
+  notes: string | null;
+  /** Staff's manual tracking of whether this patient has indicated they'll
+   * come in. Null until a staff member picks Yes/No. Only populated from
+   * the Patient Detail fetch, not the list. */
+  willingToCome: boolean | null;
   /** True when the patient's most recent message came AFTER staff last
    * messaged them manually from the dashboard (a bot reply doesn't count) —
    * i.e. staff reached out and the patient has replied since. */
